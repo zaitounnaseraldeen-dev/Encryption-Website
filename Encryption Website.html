@@ -1,0 +1,1456 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>موقع التشفير - تشفير وفك التشفير بسهولة</title>
+
+  <meta name="description"
+    content="موقع متخصص في تشفير وفك تشفير النصوص باستخدام خوارزميات متعددة، مع تنفيذ العمليات مباشرة داخل المتصفح.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f8f7ff;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      background:
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.28), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.25), transparent 30%),
+        linear-gradient(135deg, #0b0615 0%, #160b2b 45%, #0d0718 100%);
+
+      direction: rtl;
+    }
+
+    /* =========================
+       LANGUAGE SWITCHER
+    ========================= */
+
+    .language-switcher {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      padding: 5px;
+
+      background: rgba(20, 12, 38, 0.85);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 12px;
+
+      backdrop-filter: blur(12px);
+
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(139, 92, 246, 0.08);
+
+      z-index: 10000;
+    }
+
+    .language-switcher button {
+      width: auto;
+      margin: 0;
+      padding: 8px 14px;
+
+      border: none;
+      border-radius: 8px;
+
+      background: transparent;
+      color: #b8afd0;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.2s ease;
+    }
+
+    .language-switcher button:hover {
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .language-switcher button.active {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: white;
+
+      box-shadow:
+        0 5px 15px rgba(124, 58, 237, 0.35);
+    }
+
+    /* =========================
+       MAIN CONTAINER
+    ========================= */
+
+    .container {
+      position: relative;
+
+      width: 100%;
+      max-width: 760px;
+
+      margin-top: 30px;
+      margin-bottom: 30px;
+      padding: 42px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(35, 22, 59, 0.92),
+          rgba(17, 10, 30, 0.95)
+        );
+
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      border-radius: 24px;
+
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        0 0 45px rgba(124, 58, 237, 0.10);
+
+      backdrop-filter: blur(18px);
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #a78bfa,
+        transparent
+      );
+
+      opacity: 0.7;
+    }
+
+    /* =========================
+       HEADINGS
+    ========================= */
+
+    h1 {
+      margin: 0 0 25px;
+
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 800;
+
+      text-align: center;
+
+      background: linear-gradient(
+        135deg,
+        #ffffff,
+        #c4b5fd,
+        #a78bfa
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      color: #c4b5fd;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: #a78bfa;
+    }
+
+    p.intro {
+      margin-bottom: 32px;
+
+      color: #c9c3d8;
+      font-size: 17px;
+      line-height: 1.9;
+      text-align: justify;
+    }
+
+    /* =========================
+       MODE BUTTONS
+    ========================= */
+
+    .btn-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      width: 100%;
+      margin: 0;
+
+      padding: 15px 22px;
+
+      border: 1px solid rgba(196, 181, 253, 0.18);
+      border-radius: 13px;
+
+      background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+      );
+
+      color: white;
+
+      font-size: 18px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 10px 25px rgba(109, 40, 217, 0.25);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 15px 35px rgba(109, 40, 217, 0.4);
+
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* =========================
+       INPUTS
+    ========================= */
+
+    select,
+    textarea,
+    input,
+    #content button {
+      width: 100%;
+      max-width: 600px;
+
+      margin: 12px auto;
+      display: block;
+
+      padding: 14px 16px;
+
+      font-size: 16px;
+      font-family: inherit;
+
+      color: #f5f3ff;
+      background: rgba(31, 20, 52, 0.95);
+
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      border-radius: 12px;
+
+      outline: none;
+
+      box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.15);
+
+      transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    select:focus,
+    textarea:focus,
+    input:focus {
+      border-color: #8b5cf6;
+
+      box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.12),
+        0 8px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    select:hover,
+    textarea:hover,
+    input:hover {
+      background: rgba(38, 25, 63, 0.98);
+    }
+
+    ::placeholder {
+      color: #8f87a2;
+    }
+
+    /* =========================
+       CONTENT BUTTON
+    ========================= */
+
+    #content button {
+      background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #7c3aed
+      );
+
+      color: white;
+
+      border: none;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+    }
+
+    #content button:hover {
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 10px 25px rgba(124, 58, 237, 0.35);
+    }
+
+    /* =========================
+       OUTPUT
+    ========================= */
+
+    #output {
+      width: 100%;
+      max-width: 600px;
+
+      margin: 20px auto 0;
+      padding: 20px;
+
+      min-height: 80px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(18, 10, 32, 0.95),
+          rgba(28, 17, 48, 0.95)
+        );
+
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      border-radius: 14px;
+
+      color: #ddd6fe;
+
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.7;
+
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: break-word;
+
+      box-shadow:
+        inset 0 0 25px rgba(109, 40, 217, 0.08);
+
+      user-select: text;
+    }
+
+    /* =========================
+       COPY BUTTON
+    ========================= */
+
+    #copyBtn {
+      background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #5b21b6
+      ) !important;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      width: 100%;
+      max-width: 760px;
+
+      margin-top: auto;
+      padding: 20px;
+
+      text-align: center;
+
+      color: #8f87a2;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #b9a7ff;
+
+      margin: 0 10px;
+
+      text-decoration: none;
+
+      cursor: pointer;
+
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    /* =========================
+       MODALS
+    ========================= */
+
+    .modal {
+      display: none;
+
+      position: fixed;
+
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+
+      padding: 40px 20px;
+
+      background: rgba(5, 2, 12, 0.88);
+
+      backdrop-filter: blur(8px);
+
+      overflow-y: auto;
+
+      z-index: 9999;
+    }
+
+    .modal-content {
+      position: relative;
+
+      max-width: 700px;
+
+      margin: auto;
+      padding: 35px;
+
+      color: #ddd6e8;
+
+      background:
+        linear-gradient(
+          145deg,
+          #211335,
+          #110a1d
+        );
+
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-radius: 20px;
+
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-content h2 {
+      color: #c4b5fd;
+    }
+
+    .modal-content p,
+    .modal-content li {
+      line-height: 1.9;
+    }
+
+    .close {
+      position: absolute;
+
+      top: 10px;
+      right: 20px;
+
+      font-size: 36px;
+
+      cursor: pointer;
+
+      color: #a78bfa;
+
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .close:hover {
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    /* =========================
+       ENGLISH MODE
+    ========================= */
+
+    body.english {
+      direction: ltr;
+    }
+
+    body.english .language-switcher {
+      left: auto;
+      right: 20px;
+    }
+
+    body.english p.intro {
+      text-align: left;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 650px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .container {
+        padding: 28px 18px;
+        margin-top: 55px;
+        border-radius: 18px;
+      }
+
+      .btn-container {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      p.intro {
+        font-size: 15px;
+        text-align: center;
+      }
+
+      .language-switcher {
+        top: 12px;
+        left: 12px;
+      }
+
+      body.english .language-switcher {
+        right: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Language Switcher -->
+  <div class="language-switcher">
+    <button id="arBtn" class="active" onclick="setLanguage('ar')">
+      العربية
+    </button>
+
+    <button id="enBtn" onclick="setLanguage('en')">
+      English
+    </button>
+  </div>
+
+  <div class="container">
+
+    <h1 id="title">🛡️ موقع التشفير</h1>
+
+    <p class="intro" id="intro">
+      مرحبًا بك في موقع التشفير، موقع متخصص في حماية معلوماتك وتحويل النصوص
+      إلى شكل مشفر آمن. يمكنك تشفير النصوص وفك تشفيرها بسهولة باستخدام أكثر
+      من 50 خوارزمية مختلفة، مع ضمان الخصوصية وعدم إرسال أي بيانات للخوادم.
+      استمتع بتجربة آمنة ومباشرة داخل المتصفح، وتعلم أساسيات التشفير بطريقة
+      سهلة وسريعة.
+    </p>
+
+    <div class="btn-container">
+      <button class="btn" id="encryptBtn" onclick="showMode('encrypt')">
+        🔐 تشفير
+      </button>
+
+      <button class="btn" id="decryptBtn" onclick="showMode('decrypt')">
+        🔓 فك التشفير
+      </button>
+    </div>
+
+    <div id="content"></div>
+
+  </div>
+
+  <footer>
+
+    <a href="#about" onclick="openModal('about')" id="aboutLink">
+      عن الموقع
+    </a>
+
+    |
+
+    <a href="#terms" onclick="openModal('terms')" id="termsLink">
+      شروط الاستخدام
+    </a>
+
+    |
+
+    <a href="#privacy" onclick="openModal('privacy')" id="privacyLink">
+      سياسة الخصوصية
+    </a>
+
+  </footer>
+
+
+  <!-- =========================
+       ABOUT MODAL
+  ========================= -->
+
+  <div id="about" class="modal">
+
+    <div class="modal-content">
+
+      <span class="close" onclick="closeModal('about')">&times;</span>
+
+      <h2 id="aboutTitle">
+        عن الموقع وشرح التشفير
+      </h2>
+
+      <div id="aboutText">
+
+        <p>
+          مرحباً بك في موقع التشفير! هذا الموقع يتيح لك تشفير وفك تشفير
+          النصوص باستخدام أكثر من 50 خوارزمية مختلفة، سهلة الاستخدام
+          ومجانية تماماً.
+        </p>
+
+        <h3>ما هو التشفير؟</h3>
+
+        <p>
+          التشفير هو عملية تحويل المعلومات إلى شكل غير قابل للقراءة بدون
+          مفتاح خاص، وذلك لحماية البيانات من الوصول غير المصرح به.
+          يستخدم التشفير في حماية الرسائل وكلمات المرور والمعلومات الحساسة.
+        </p>
+
+        <h3>كيفية استخدام الموقع</h3>
+
+        <ol>
+          <li>اختر إذا كنت تريد تشفير النص أو فك التشفير.</li>
+          <li>اختر الخوارزمية المناسبة من القائمة.</li>
+          <li>أدخل النص في مربع الإدخال.</li>
+          <li>اضغط زر تنفيذ لرؤية النتيجة.</li>
+          <li>يمكنك نسخ النص الناتج واستخدامه حسب الحاجة.</li>
+        </ol>
+
+        <p>
+          جميع العمليات تتم داخل متصفحك دون إرسال بيانات للخوادم،
+          مما يساعد على الحفاظ على خصوصيتك.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       TERMS MODAL
+  ========================= -->
+
+  <div id="terms" class="modal">
+
+    <div class="modal-content">
+
+      <span class="close" onclick="closeModal('terms')">&times;</span>
+
+      <h2 id="termsTitle">
+        شروط الاستخدام
+      </h2>
+
+      <div id="termsText">
+
+        <p>
+          باستخدامك هذا الموقع فإنك تتحمل المسؤولية الكاملة لاستخدام أي
+          أدوات أو تقنيات مقدمة هنا. الموقع مخصص لأغراض تعليمية وتجريبية فقط،
+          ويُحظر استخدامه لأي أنشطة غير قانونية، بما في ذلك اختراق الأنظمة،
+          أو استهداف شبكات أو بيانات لا تملكها. نحن لا نتحمل أي مسؤولية عن
+          الأضرار الناتجة عن إساءة الاستخدام.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       PRIVACY MODAL
+  ========================= -->
+
+  <div id="privacy" class="modal">
+
+    <div class="modal-content">
+
+      <span class="close" onclick="closeModal('privacy')">&times;</span>
+
+      <h2 id="privacyTitle">
+        سياسة الخصوصية
+      </h2>
+
+      <div id="privacyText">
+
+        <p>
+          لا نقوم بجمع معلومات شخصية عن المستخدمين.
+          كل العمليات التي تتم على الموقع تتم داخل المتصفح ولا تُرسل
+          إلى خوادم خارجية. لا نقوم بتخزين أو تتبع البيانات المشفرة
+          أو المفككة.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+<script>
+
+/* =========================================================
+   ORIGINAL ENCRYPTION LOGIC
+   ========================================================= */
+
+const algorithms = [];
+
+for (let i = 1; i <= 50; i++) {
+
+  const key = (i * 7 + 13) % 256;
+
+  const name =
+    i % 5 === 0 ? `Reverse-Shift-${key}` :
+    i % 4 === 0 ? `Base64-XOR-${key}` :
+    i % 3 === 0 ? `Shift-${key}` :
+    `XOR-${key}`;
+
+  algorithms.push({
+
+    name,
+
+    encrypt: function (txt) {
+
+      if (name.startsWith('Shift')) {
+
+        return txt
+          .split('')
+          .map(c => String.fromCharCode(c.charCodeAt(0) + key))
+          .join('');
+
+      }
+
+      else if (name.startsWith('XOR')) {
+
+        return txt
+          .split('')
+          .map(c => String.fromCharCode(c.charCodeAt(0) ^ key))
+          .join('');
+
+      }
+
+      else if (name.startsWith('Reverse-Shift')) {
+
+        return txt
+          .split('')
+          .reverse()
+          .map(c => String.fromCharCode(c.charCodeAt(0) + key))
+          .join('');
+
+      }
+
+      else if (name.startsWith('Base64-XOR')) {
+
+        let xored = txt
+          .split('')
+          .map(c => String.fromCharCode(c.charCodeAt(0) ^ key))
+          .join('');
+
+        return btoa(xored);
+      }
+
+      return txt;
+    },
+
+    decrypt: function (txt) {
+
+      if (name.startsWith('Shift')) {
+
+        return txt
+          .split('')
+          .map(c => String.fromCharCode(c.charCodeAt(0) - key))
+          .join('');
+
+      }
+
+      else if (name.startsWith('XOR')) {
+
+        return txt
+          .split('')
+          .map(c => String.fromCharCode(c.charCodeAt(0) ^ key))
+          .join('');
+
+      }
+
+      else if (name.startsWith('Reverse-Shift')) {
+
+        return txt
+          .split('')
+          .map(c => String.fromCharCode(c.charCodeAt(0) - key))
+          .reverse()
+          .join('');
+
+      }
+
+      else if (name.startsWith('Base64-XOR')) {
+
+        try {
+
+          let decoded = atob(txt);
+
+          return decoded
+            .split('')
+            .map(c => String.fromCharCode(c.charCodeAt(0) ^ key))
+            .join('');
+
+        }
+
+        catch(e) {
+
+          return '[خطأ في Base64]';
+
+        }
+
+      }
+
+      return txt;
+    }
+
+  });
+
+}
+
+
+/* =========================================================
+   ORIGINAL SHOW MODE LOGIC
+   ========================================================= */
+
+function showMode(mode) {
+
+  let html = `
+    <select id="algoSelect" aria-label="اختر خوارزمية">
+
+      <option value="" disabled selected>
+        اختر الخوارزمية
+      </option>
+  `;
+
+  algorithms.forEach((a, i) => {
+
+    html += `<option value="${i}">${a.name}</option>`;
+
+  });
+
+  html += `
+
+    </select>
+
+    <textarea
+      id="inputText"
+      rows="6"
+      placeholder="${
+        mode === 'encrypt'
+        ? 'أدخل النص لتشفيره...'
+        : 'أدخل النص لفك تشفيره...'
+      }"
+    ></textarea>
+
+    <button id="execBtn">
+      ${
+        mode === 'encrypt'
+        ? 'تشفير'
+        : 'فك التشفير'
+      }
+    </button>
+
+    <pre
+      id="output"
+      aria-live="polite"
+      aria-label="النص الناتج"
+    ></pre>
+
+    <button id="copyBtn">
+      نسخ النص
+    </button>
+  `;
+
+  document.getElementById('content').innerHTML = html;
+
+
+  document.getElementById('execBtn').onclick = () => {
+
+    const algoIndex =
+      document.getElementById('algoSelect').value;
+
+    const text =
+      document.getElementById('inputText').value.trim();
+
+    const output =
+      document.getElementById('output');
+
+
+    if (algoIndex === "") {
+
+      output.textContent =
+        'الرجاء اختيار خوارزمية.';
+
+      return;
+    }
+
+
+    if (!text) {
+
+      output.textContent =
+        'الرجاء إدخال نص.';
+
+      return;
+    }
+
+
+    let result =
+      mode === 'encrypt'
+      ? algorithms[algoIndex].encrypt(text)
+      : algorithms[algoIndex].decrypt(text);
+
+
+    output.textContent = result;
+
+  };
+
+
+  document.getElementById('copyBtn').onclick = () => {
+
+    const text =
+      document.getElementById('output').textContent;
+
+    navigator.clipboard.writeText(text);
+
+    alert('تم نسخ النص!');
+
+  };
+
+}
+
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+
+function openModal(id) {
+
+  document.getElementById(id).style.display = 'block';
+
+}
+
+
+function closeModal(id) {
+
+  document.getElementById(id).style.display = 'none';
+
+}
+
+
+/* =========================================================
+   LANGUAGE SYSTEM
+   ========================================================= */
+
+let currentLanguage = 'ar';
+
+
+const translations = {
+
+  ar: {
+
+    title: '🛡️ موقع التشفير',
+
+    intro:
+      'مرحبًا بك في موقع التشفير، موقع متخصص في حماية معلوماتك وتحويل النصوص إلى شكل مشفر آمن. يمكنك تشفير النصوص وفك تشفيرها بسهولة باستخدام أكثر من 50 خوارزمية مختلفة، مع ضمان الخصوصية وعدم إرسال أي بيانات للخوادم. استمتع بتجربة آمنة ومباشرة داخل المتصفح، وتعلم أساسيات التشفير بطريقة سهلة وسريعة.',
+
+    encrypt: '🔐 تشفير',
+
+    decrypt: '🔓 فك التشفير',
+
+    about: 'عن الموقع',
+
+    terms: 'شروط الاستخدام',
+
+    privacy: 'سياسة الخصوصية',
+
+    algorithm:
+      'اختر الخوارزمية',
+
+    encryptPlaceholder:
+      'أدخل النص لتشفيره...',
+
+    decryptPlaceholder:
+      'أدخل النص لفك تشفيره...',
+
+    encryptAction:
+      'تشفير',
+
+    decryptAction:
+      'فك التشفير',
+
+    copy:
+      'نسخ النص',
+
+    selectError:
+      'الرجاء اختيار خوارزمية.',
+
+    inputError:
+      'الرجاء إدخال نص.',
+
+    copied:
+      'تم نسخ النص!',
+
+    aboutTitle:
+      'عن الموقع وشرح التشفير',
+
+    aboutHTML: `
+      <p>
+        مرحباً بك في موقع التشفير! هذا الموقع يتيح لك تشفير وفك تشفير النصوص باستخدام أكثر من 50 خوارزمية مختلفة، سهلة الاستخدام ومجانية تماماً.
+      </p>
+
+      <h3>ما هو التشفير؟</h3>
+
+      <p>
+        التشفير هو عملية تحويل المعلومات إلى شكل غير قابل للقراءة بدون مفتاح خاص، وذلك لحماية البيانات من الوصول غير المصرح به. يستخدم التشفير في حماية الرسائل وكلمات المرور والمعلومات الحساسة.
+      </p>
+
+      <h3>كيفية استخدام الموقع</h3>
+
+      <ol>
+        <li>اختر إذا كنت تريد تشفير النص أو فك التشفير.</li>
+        <li>اختر الخوارزمية المناسبة من القائمة.</li>
+        <li>أدخل النص في مربع الإدخال.</li>
+        <li>اضغط زر تنفيذ لرؤية النتيجة.</li>
+        <li>يمكنك نسخ النص الناتج واستخدامه حسب الحاجة.</li>
+      </ol>
+
+      <p>
+        جميع العمليات تتم داخل متصفحك دون إرسال بيانات للخوادم، مما يساعد على الحفاظ على خصوصيتك.
+      </p>
+    `,
+
+    termsTitle:
+      'شروط الاستخدام',
+
+    termsHTML: `
+      <p>
+        باستخدامك هذا الموقع فإنك تتحمل المسؤولية الكاملة لاستخدام أي أدوات أو تقنيات مقدمة هنا. الموقع مخصص لأغراض تعليمية وتجريبية فقط، ويُحظر استخدامه لأي أنشطة غير قانونية، بما في ذلك اختراق الأنظمة، أو استهداف شبكات أو بيانات لا تملكها. نحن لا نتحمل أي مسؤولية عن الأضرار الناتجة عن إساءة الاستخدام.
+      </p>
+    `,
+
+    privacyTitle:
+      'سياسة الخصوصية',
+
+    privacyHTML: `
+      <p>
+        لا نقوم بجمع معلومات شخصية عن المستخدمين. كل العمليات التي تتم على الموقع تتم داخل المتصفح ولا تُرسل إلى خوادم خارجية. لا نقوم بتخزين أو تتبع البيانات المشفرة أو المفككة.
+      </p>
+    `
+
+  },
+
+
+  en: {
+
+    title:
+      '🛡️ Encryption Website',
+
+    intro:
+      'Welcome to the Encryption Website, a tool designed to help protect your information by transforming text into an encrypted form. You can easily encrypt and decrypt text using more than 50 different algorithms. All operations run directly inside your browser without sending your data to external servers.',
+
+    encrypt:
+      '🔐 Encrypt',
+
+    decrypt:
+      '🔓 Decrypt',
+
+    about:
+      'About',
+
+    terms:
+      'Terms of Use',
+
+    privacy:
+      'Privacy Policy',
+
+    algorithm:
+      'Choose an algorithm',
+
+    encryptPlaceholder:
+      'Enter text to encrypt...',
+
+    decryptPlaceholder:
+      'Enter text to decrypt...',
+
+    encryptAction:
+      'Encrypt',
+
+    decryptAction:
+      'Decrypt',
+
+    copy:
+      'Copy Text',
+
+    selectError:
+      'Please select an algorithm.',
+
+    inputError:
+      'Please enter some text.',
+
+    copied:
+      'Text copied!',
+
+    aboutTitle:
+      'About & Encryption Explanation',
+
+    aboutHTML: `
+      <p>
+        Welcome to the Encryption Website! This website allows you to encrypt and decrypt text using more than 50 different algorithms.
+      </p>
+
+      <h3>What is Encryption?</h3>
+
+      <p>
+        Encryption is the process of transforming information into a form that cannot be easily read without the appropriate key. It is commonly used to protect messages, passwords, and sensitive information.
+      </p>
+
+      <h3>How to Use the Website</h3>
+
+      <ol>
+        <li>Choose whether you want to encrypt or decrypt text.</li>
+        <li>Select the desired algorithm.</li>
+        <li>Enter your text in the input box.</li>
+        <li>Click the action button to process the text.</li>
+        <li>Copy the resulting text if needed.</li>
+      </ol>
+
+      <p>
+        All operations are performed directly inside your browser without sending the processed text to external servers.
+      </p>
+    `,
+
+    termsTitle:
+      'Terms of Use',
+
+    termsHTML: `
+      <p>
+        By using this website, you accept full responsibility for the use of the tools and techniques provided here. The website is intended for educational and experimental purposes only. It must not be used for illegal activities, unauthorized access, or targeting systems and data that you do not own or have permission to access.
+      </p>
+    `,
+
+    privacyTitle:
+      'Privacy Policy',
+
+    privacyHTML: `
+      <p>
+        We do not intentionally collect personal information from users. All operations are performed directly inside your browser and processed text is not sent to external servers or stored by this website.
+      </p>
+    `
+
+  }
+
+};
+
+
+/* =========================================================
+   APPLY LANGUAGE
+   ========================================================= */
+
+function setLanguage(lang) {
+
+  currentLanguage = lang;
+
+  const t = translations[lang];
+
+  const body = document.body;
+
+  if (lang === 'en') {
+
+    body.classList.add('english');
+
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+
+  }
+
+  else {
+
+    body.classList.remove('english');
+
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+
+  }
+
+
+  document.getElementById('title').textContent =
+    t.title;
+
+  document.getElementById('intro').textContent =
+    t.intro;
+
+  document.getElementById('encryptBtn').textContent =
+    t.encrypt;
+
+  document.getElementById('decryptBtn').textContent =
+    t.decrypt;
+
+  document.getElementById('aboutLink').textContent =
+    t.about;
+
+  document.getElementById('termsLink').textContent =
+    t.terms;
+
+  document.getElementById('privacyLink').textContent =
+    t.privacy;
+
+  document.getElementById('aboutTitle').textContent =
+    t.aboutTitle;
+
+  document.getElementById('aboutText').innerHTML =
+    t.aboutHTML;
+
+  document.getElementById('termsTitle').textContent =
+    t.termsTitle;
+
+  document.getElementById('termsText').innerHTML =
+    t.termsHTML;
+
+  document.getElementById('privacyTitle').textContent =
+    t.privacyTitle;
+
+  document.getElementById('privacyText').innerHTML =
+    t.privacyHTML;
+
+
+  document.getElementById('arBtn')
+    .classList.toggle('active', lang === 'ar');
+
+  document.getElementById('enBtn')
+    .classList.toggle('active', lang === 'en');
+
+
+  /*
+    Refresh the currently displayed encryption/decryption
+    interface so its text changes with the selected language.
+  */
+
+  const content =
+    document.getElementById('content');
+
+  if (content.innerHTML.trim() !== '') {
+
+    const execButton =
+      document.getElementById('execBtn');
+
+    if (execButton) {
+
+      const isEncrypt =
+        execButton.textContent.includes('تشفير') ||
+        execButton.textContent.includes('Encrypt');
+
+      showMode(
+        isEncrypt ? 'encrypt' : 'decrypt'
+      );
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   LANGUAGE-AWARE SHOW MODE
+   ========================================================= */
+
+const originalShowMode = showMode;
+
+showMode = function(mode) {
+
+  originalShowMode(mode);
+
+  const t = translations[currentLanguage];
+
+  const select =
+    document.getElementById('algoSelect');
+
+  const textarea =
+    document.getElementById('inputText');
+
+  const execBtn =
+    document.getElementById('execBtn');
+
+  const copyBtn =
+    document.getElementById('copyBtn');
+
+
+  if (select) {
+
+    select.setAttribute(
+      'aria-label',
+      t.algorithm
+    );
+
+    select.options[0].textContent =
+      t.algorithm;
+
+  }
+
+
+  if (textarea) {
+
+    textarea.placeholder =
+      mode === 'encrypt'
+      ? t.encryptPlaceholder
+      : t.decryptPlaceholder;
+
+  }
+
+
+  if (execBtn) {
+
+    execBtn.textContent =
+      mode === 'encrypt'
+      ? t.encryptAction
+      : t.decryptAction;
+
+  }
+
+
+  if (copyBtn) {
+
+    copyBtn.textContent =
+      t.copy;
+
+  }
+
+
+  /*
+    Update button messages without changing
+    the encryption algorithm itself.
+  */
+
+  if (execBtn) {
+
+    execBtn.onclick = () => {
+
+      const algoIndex =
+        document.getElementById('algoSelect').value;
+
+      const text =
+        document.getElementById('inputText').value.trim();
+
+      const output =
+        document.getElementById('output');
+
+
+      if (algoIndex === "") {
+
+        output.textContent =
+          translations[currentLanguage].selectError;
+
+        return;
+
+      }
+
+
+      if (!text) {
+
+        output.textContent =
+          translations[currentLanguage].inputError;
+
+        return;
+
+      }
+
+
+      let result =
+        mode === 'encrypt'
+        ? algorithms[algoIndex].encrypt(text)
+        : algorithms[algoIndex].decrypt(text);
+
+
+      output.textContent = result;
+
+    };
+
+  }
+
+
+  if (copyBtn) {
+
+    copyBtn.onclick = () => {
+
+      const text =
+        document.getElementById('output').textContent;
+
+      navigator.clipboard.writeText(text);
+
+      alert(
+        translations[currentLanguage].copied
+      );
+
+    };
+
+  }
+
+};
+
+
+/* =========================================================
+   START WEBSITE
+   ========================================================= */
+
+showMode('encrypt');
+
+setLanguage('ar');
+
+</script>
+
+</body>
+</html>
+```
